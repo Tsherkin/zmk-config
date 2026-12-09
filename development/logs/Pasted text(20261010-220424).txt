@@ -1,0 +1,142 @@
+
+~ 
+❯ cd ~/zmk/app
+source ~/zmk/.venv/bin/activate
+
+export ZEPHYR_TOOLCHAIN_VARIANT=cross-compile
+export CROSS_COMPILE=/usr/bin/arm-none-eabi-
+
+west build -p always -d build/right-test -b nice_nano_v2 -- \
+  -DSHIELD=corne_right \
+  -DZMK_CONFIG="$HOME/myboard/config" \
+  -DZMK_EXTRA_MODULES="$HOME/myboard" \
+  -DCONFIG_ZMK_SPLIT=n
+-- west build: making build dir ~/zmk/app/build/right-test pristine
+-- west build: generating a build system
+Loading Zephyr default modules (Zephyr base).
+-- Application: ~/zmk/app
+-- CMake version: 3.31.10
+-- Found Python3: ~/zmk/.venv/bin/python (found suitable version "3.12.15", minimum required is "3.8") found components: Interpreter
+-- Cache files will be written to: ~/.cache/zephyr
+-- Zephyr version: 3.5.0 (~/zmk/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Adding ~/zmk/app/boards/shields/corne
+-- ZMK Config directory: ~/myboard/config
+-- ZMK Config Kconfig: ~/myboard/config/corne.conf
+-- Using keymap file: ~/myboard/config/corne.keymap
+-- Using keymap file: ~/myboard/config/corne.keymap
+-- Board: nice_nano_v2
+-- Shield(s): corne_right
+-- Found toolchain: cross-compile (/usr/bin/arm-none-eabi-)
+-- Found Dtc: /usr/bin/dtc (found suitable version "1.8.1", minimum required is "1.4.6")
+-- Found BOARD.dts: ~/zmk/app/boards/arm/nice_nano/nice_nano_v2.dts
+-- Found devicetree overlay: ~/zmk/app/boards/shields/corne/corne_right.overlay
+-- Found devicetree overlay: ~/zmk/app/boards/shields/corne/boards/nice_nano_v2.overlay
+-- Found devicetree overlay: ~/myboard/config/corne.keymap
+-- Generated zephyr.dts: ~/zmk/app/build/right-test/zephyr/zephyr.dts
+-- Generated devicetree_generated.h: ~/zmk/app/build/right-test/zephyr/include/generated/devicetree_generated.h
+-- Including generated dts.cmake file: ~/zmk/app/build/right-test/zephyr/dts.cmake
+
+warning: Deprecated symbol NRF_STORE_REBOOT_TYPE_GPREGRET is enabled.
+
+Parsing ~/zmk/app/Kconfig
+Loaded configuration '~/zmk/app/boards/arm/nice_nano/nice_nano_v2_defconfig'
+Merged configuration '~/zmk/app/prj.conf'
+Merged configuration '~/myboard/config/corne.conf'
+Merged configuration '~/zmk/app/boards/shields/corne/corne_right.conf'
+Merged configuration '~/zmk/app/build/right-test/zephyr/misc/generated/extra_kconfig_options.conf'
+Configuration saved to '~/zmk/app/build/right-test/zephyr/.config'
+Kconfig header saved to '~/zmk/app/build/right-test/zephyr/include/generated/autoconf.h'
+-- Found GnuLd: /usr/lib/gcc/arm-none-eabi/16.2.0/../../../../arm-none-eabi/bin/ld.bfd (found version "2.47.20260726")
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/arm-none-eabi-gcc
+-- Configuring done (1.9s)
+-- Generating done (0.1s)
+-- Build files have been written to: ~/zmk/app/build/right-test
+-- west build: building application
+[1/534] Preparing syscall dependency handling
+
+[3/534] Generating include/generated/version.h
+-- Zephyr version: 3.5.0 (~/zmk/zephyr), build: dacab4875df7
+[529/534] Linking C executable zephyr/zephyr_pre0.elf
+FAILED: [code=1] zephyr/zephyr_pre0.elf zephyr/zephyr_pre0.map ~/zmk/app/build/right-test/zephyr/zephyr_pre0.map 
+: && /usr/bin/arm-none-eabi-gcc  -gdwarf-4 zephyr/CMakeFiles/zephyr_pre0.dir/misc/empty_file.c.obj -o zephyr/zephyr_pre0.elf  zephyr/CMakeFiles/offsets.dir/./arch/arm/core/offsets/offsets.c.obj  -fuse-ld=bfd  -T  zephyr/linker_zephyr_pre0.cmd  -Wl,-Map=~/zmk/app/build/right-test/zephyr/zephyr_pre0.map  -Wl,--whole-archive  app/libapp.a  zephyr/libzephyr.a  zephyr/arch/common/libarch__common.a  zephyr/arch/arch/arm/core/libarch__arm__core.a  zephyr/arch/arch/arm/core/cortex_m/libarch__arm__core__cortex_m.a  zephyr/arch/arch/arm/core/mpu/libarch__arm__core__mpu.a  zephyr/lib/libc/minimal/liblib__libc__minimal.a  zephyr/lib/libc/common/liblib__libc__common.a  zephyr/soc/soc/arm/common/cortex_m/libsoc__arm__common__cortex_m.a  zephyr/soc/soc/arm/nordic_nrf/nrf52/libsoc__arm__nordic_nrf__nrf52.a  zephyr/subsys/random/libsubsys__random.a  zephyr/subsys/usb/device/class/hid/libsubsys__usb__device__class__hid.a  zephyr/subsys/bluetooth/common/libsubsys__bluetooth__common.a  zephyr/subsys/bluetooth/host/libsubsys__bluetooth__host.a  zephyr/subsys/bluetooth/crypto/libsubsys__bluetooth__crypto.a  zephyr/subsys/bluetooth/controller/libsubsys__bluetooth__controller.a  zephyr/subsys/net/libsubsys__net.a  zephyr/drivers/usb/device/libdrivers__usb__device.a  zephyr/drivers/adc/libdrivers__adc.a  zephyr/drivers/clock_control/libdrivers__clock_control.a  zephyr/drivers/display/libdrivers__display.a  zephyr/drivers/entropy/libdrivers__entropy.a  zephyr/drivers/flash/libdrivers__flash.a  zephyr/drivers/gpio/libdrivers__gpio.a  zephyr/drivers/hwinfo/libdrivers__hwinfo.a  zephyr/drivers/i2c/libdrivers__i2c.a  zephyr/drivers/kscan/libdrivers__kscan.a  zephyr/drivers/led_strip/libdrivers__led_strip.a  zephyr/drivers/pinctrl/libdrivers__pinctrl.a  zephyr/drivers/sensor/nrf5/libdrivers__sensor__nrf5.a  zephyr/drivers/spi/libdrivers__spi.a  zephyr/drivers/timer/libdrivers__timer.a  modules/hal_nordic/nrfx/libmodules__hal_nordic__nrfx.a  modules/lvgl/libmodules__lvgl.a  modules/module/drivers/sensor/battery/lib..__app__module__drivers__sensor__battery.a  modules/module/lib/zmk_debounce/lib..__app__module__lib__zmk_debounce.a  -Wl,--no-whole-archive  zephyr/kernel/libkernel.a  -L"/usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard"  -L~/zmk/app/build/right-test/zephyr  -lgcc  zephyr/arch/common/libisr_tables.a  -mcpu=cortex-m4  -mthumb  -mabi=aapcs  -mfpu=fpv4-sp-d16  -mfloat-abi=hard  -mfp16-format=ieee  -Wl,--gc-sections  -Wl,--build-id=none  -Wl,--sort-common=descending  -Wl,--sort-section=alignment  -Wl,-u,_OffsetAbsSyms  -Wl,-u,_ConfigAbsSyms  -nostdlib  -static  -Wl,-X  -Wl,-N  -Wl,--orphan-handling=warn  -Wl,-no-pie && cd ~/zmk/app/build/right-test/zephyr && ~/zmk/.venv/lib/python3.12/site-packages/cmake/data/bin/cmake -E true
+/usr/arm-none-eabi/bin/ld.bfd: app/libapp.a(corne_oled.c.obj): in function `zmk_display_status_screen':
+~/myboard/animations/corne_oled.c:67: multiple definition of `zmk_display_status_screen'; app/libapp.a(yoko_screen.c.obj):~/zmk/app/src/display/yoko_screen.c:15: first defined here
+/usr/arm-none-eabi/bin/ld.bfd: warning: zephyr/zephyr_pre0.elf has a LOAD segment with RWX permissions
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+FATAL ERROR: command exited with status 1: ~/zmk/.venv/bin/cmake --build ~/zmk/app/build/right-test
+
+zmk/app on  HEAD (edf5c08) [!?] is 📦 v1.0.0 via △ v3.31.10 via  v26.11.1 via 🐍 v3.12.15 (.venv) took 8s 
+❯ cd ~/zmk/app
+source ~/zmk/.venv/bin/activate
+
+export ZEPHYR_TOOLCHAIN_VARIANT=cross-compile
+export CROSS_COMPILE=/usr/bin/arm-none-eabi-
+
+west build -p always -d build/right-test -b nice_nano_v2 -- \
+  -DSHIELD=corne_right \
+  -DZMK_CONFIG="$HOME/myboard/config" \
+  -DZMK_EXTRA_MODULES="" \
+  -DCONFIG_ZMK_SPLIT=n
+-- west build: making build dir ~/zmk/app/build/right-test pristine
+-- west build: generating a build system
+Loading Zephyr default modules (Zephyr base).
+-- Application: ~/zmk/app
+-- CMake version: 3.31.10
+-- Found Python3: ~/zmk/.venv/bin/python (found suitable version "3.12.15", minimum required is "3.8") found components: Interpreter
+-- Cache files will be written to: ~/.cache/zephyr
+-- Zephyr version: 3.5.0 (~/zmk/zephyr)
+-- Found west (found suitable version "1.5.0", minimum required is "0.14.0")
+-- Adding ~/zmk/app/boards/shields/corne
+-- ZMK Config directory: ~/myboard/config
+-- ZMK Config Kconfig: ~/myboard/config/corne.conf
+-- Using keymap file: ~/myboard/config/corne.keymap
+-- Using keymap file: ~/myboard/config/corne.keymap
+-- Board: nice_nano_v2
+-- Shield(s): corne_right
+-- Found toolchain: cross-compile (/usr/bin/arm-none-eabi-)
+-- Found Dtc: /usr/bin/dtc (found suitable version "1.8.1", minimum required is "1.4.6")
+-- Found BOARD.dts: ~/zmk/app/boards/arm/nice_nano/nice_nano_v2.dts
+-- Found devicetree overlay: ~/zmk/app/boards/shields/corne/corne_right.overlay
+-- Found devicetree overlay: ~/zmk/app/boards/shields/corne/boards/nice_nano_v2.overlay
+-- Found devicetree overlay: ~/myboard/config/corne.keymap
+-- Generated zephyr.dts: ~/zmk/app/build/right-test/zephyr/zephyr.dts
+-- Generated devicetree_generated.h: ~/zmk/app/build/right-test/zephyr/include/generated/devicetree_generated.h
+-- Including generated dts.cmake file: ~/zmk/app/build/right-test/zephyr/dts.cmake
+
+warning: Deprecated symbol NRF_STORE_REBOOT_TYPE_GPREGRET is enabled.
+
+Parsing ~/zmk/app/Kconfig
+Loaded configuration '~/zmk/app/boards/arm/nice_nano/nice_nano_v2_defconfig'
+Merged configuration '~/zmk/app/prj.conf'
+Merged configuration '~/myboard/config/corne.conf'
+Merged configuration '~/zmk/app/boards/shields/corne/corne_right.conf'
+Merged configuration '~/zmk/app/build/right-test/zephyr/misc/generated/extra_kconfig_options.conf'
+Configuration saved to '~/zmk/app/build/right-test/zephyr/.config'
+Kconfig header saved to '~/zmk/app/build/right-test/zephyr/include/generated/autoconf.h'
+-- Found GnuLd: /usr/lib/gcc/arm-none-eabi/16.2.0/../../../../arm-none-eabi/bin/ld.bfd (found version "2.47.20260726")
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/arm-none-eabi-gcc
+-- Configuring done (2.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: ~/zmk/app/build/right-test
+-- west build: building application
+[1/534] Preparing syscall dependency handling
+
+[3/534] Generating include/generated/version.h
+-- Zephyr version: 3.5.0 (~/zmk/zephyr), build: dacab4875df7
+[529/534] Linking C executable zephyr/zephyr_pre0.elf
+FAILED: [code=1] zephyr/zephyr_pre0.elf zephyr/zephyr_pre0.map ~/zmk/app/build/right-test/zephyr/zephyr_pre0.map 
+: && /usr/bin/arm-none-eabi-gcc  -gdwarf-4 zephyr/CMakeFiles/zephyr_pre0.dir/misc/empty_file.c.obj -o zephyr/zephyr_pre0.elf  zephyr/CMakeFiles/offsets.dir/./arch/arm/core/offsets/offsets.c.obj  -fuse-ld=bfd  -T  zephyr/linker_zephyr_pre0.cmd  -Wl,-Map=~/zmk/app/build/right-test/zephyr/zephyr_pre0.map  -Wl,--whole-archive  app/libapp.a  zephyr/libzephyr.a  zephyr/arch/common/libarch__common.a  zephyr/arch/arch/arm/core/libarch__arm__core.a  zephyr/arch/arch/arm/core/cortex_m/libarch__arm__core__cortex_m.a  zephyr/arch/arch/arm/core/mpu/libarch__arm__core__mpu.a  zephyr/lib/libc/minimal/liblib__libc__minimal.a  zephyr/lib/libc/common/liblib__libc__common.a  zephyr/soc/soc/arm/common/cortex_m/libsoc__arm__common__cortex_m.a  zephyr/soc/soc/arm/nordic_nrf/nrf52/libsoc__arm__nordic_nrf__nrf52.a  zephyr/subsys/random/libsubsys__random.a  zephyr/subsys/usb/device/class/hid/libsubsys__usb__device__class__hid.a  zephyr/subsys/bluetooth/common/libsubsys__bluetooth__common.a  zephyr/subsys/bluetooth/host/libsubsys__bluetooth__host.a  zephyr/subsys/bluetooth/crypto/libsubsys__bluetooth__crypto.a  zephyr/subsys/bluetooth/controller/libsubsys__bluetooth__controller.a  zephyr/subsys/net/libsubsys__net.a  zephyr/drivers/usb/device/libdrivers__usb__device.a  zephyr/drivers/adc/libdrivers__adc.a  zephyr/drivers/clock_control/libdrivers__clock_control.a  zephyr/drivers/display/libdrivers__display.a  zephyr/drivers/entropy/libdrivers__entropy.a  zephyr/drivers/flash/libdrivers__flash.a  zephyr/drivers/gpio/libdrivers__gpio.a  zephyr/drivers/hwinfo/libdrivers__hwinfo.a  zephyr/drivers/i2c/libdrivers__i2c.a  zephyr/drivers/kscan/libdrivers__kscan.a  zephyr/drivers/led_strip/libdrivers__led_strip.a  zephyr/drivers/pinctrl/libdrivers__pinctrl.a  zephyr/drivers/sensor/nrf5/libdrivers__sensor__nrf5.a  zephyr/drivers/spi/libdrivers__spi.a  zephyr/drivers/timer/libdrivers__timer.a  modules/hal_nordic/nrfx/libmodules__hal_nordic__nrfx.a  modules/lvgl/libmodules__lvgl.a  modules/module/drivers/sensor/battery/lib..__app__module__drivers__sensor__battery.a  modules/module/lib/zmk_debounce/lib..__app__module__lib__zmk_debounce.a  -Wl,--no-whole-archive  zephyr/kernel/libkernel.a  -L"/usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v7e-m+fp/hard"  -L~/zmk/app/build/right-test/zephyr  -lgcc  zephyr/arch/common/libisr_tables.a  -mcpu=cortex-m4  -mthumb  -mabi=aapcs  -mfpu=fpv4-sp-d16  -mfloat-abi=hard  -mfp16-format=ieee  -Wl,--gc-sections  -Wl,--build-id=none  -Wl,--sort-common=descending  -Wl,--sort-section=alignment  -Wl,-u,_OffsetAbsSyms  -Wl,-u,_ConfigAbsSyms  -nostdlib  -static  -Wl,-X  -Wl,-N  -Wl,--orphan-handling=warn  -Wl,-no-pie && cd ~/zmk/app/build/right-test/zephyr && ~/zmk/.venv/lib/python3.12/site-packages/cmake/data/bin/cmake -E true
+/usr/arm-none-eabi/bin/ld.bfd: app/libapp.a(corne_oled.c.obj): in function `zmk_display_status_screen':
+~/myboard/animations/corne_oled.c:67: multiple definition of `zmk_display_status_screen'; app/libapp.a(yoko_screen.c.obj):~/zmk/app/src/display/yoko_screen.c:15: first defined here
+/usr/arm-none-eabi/bin/ld.bfd: warning: zephyr/zephyr_pre0.elf has a LOAD segment with RWX permissions
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+FATAL ERROR: command exited with status 1: ~/zmk/.venv/bin/cmake --build ~/zmk/app/build/right-test

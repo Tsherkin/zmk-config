@@ -1,0 +1,4 @@
+Corne build targets recorded on 2026-10-09
+
+Controller board: nice_nano_v2
+Shields: corne_left and corne_right
